@@ -1,0 +1,11 @@
+{
+  "name": "pi-catppuccin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Soothing pastel themes for Pi",
+  "license": "MIT",
+  "keywords": ["pi-package", "catppuccin", "theme"],
+  "pi": {
+    "themes": ["./themes"]
+  }
+}

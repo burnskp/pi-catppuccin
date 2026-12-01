@@ -1,0 +1,31 @@
+name: Check themes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  whiskers:
+    uses: catppuccin/actions/.github/workflows/whiskers-check.yml@v1
+    with:
+      args: pi.tera
+      whiskers-version: "2.10.0"
+
+  schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Validate against the Pi 1.6.1 theme schema
+        run: |
+          archive=$(npm pack --silent @earendil-works/pi-coding-agent@1.6.1 --pack-destination "$RUNNER_TEMP")
+          schema="$RUNNER_TEMP/theme.schema.json"
+          tar -xOf "$RUNNER_TEMP/$archive" package/schemas/theme.schema.json > "$schema"
+          npx --yes ajv-cli@5.0.0 validate --spec=draft2020 -s "$schema" -d 'themes/*.json'
