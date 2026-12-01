@@ -4,10 +4,10 @@ An unofficial [Catppuccin](https://catppuccin.com/) port for the [Pi coding agen
 
 ## Install
 
-Install from Git, replacing `OWNER` with the account hosting the repository:
+Install from Git:
 
 ```sh
-pi install git:github.com/OWNER/pi-catppuccin
+pi install git:github.com/burnskp/pi-catppuccin
 ```
 
 Or run `pi install .` from a local checkout. Open `/settings` in Pi and choose `catppuccin-latte`, `catppuccin-frappe`, `catppuccin-macchiato`, or `catppuccin-mocha` under **Theme**.
